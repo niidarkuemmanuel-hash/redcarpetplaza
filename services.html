@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services — Red Carpet Plaza</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .services-photo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+      .service-photo-card {
+        position: relative;
+        min-height: 380px;
+        overflow: hidden;
+        cursor: pointer;
+        background: #111;
+      }
+      .service-photo-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        inset: 0;
+        transition: transform 0.5s ease;
+        opacity: 0.3;
+      }
+      .service-photo-card:hover img {
+        transform: scale(1.06);
+        opacity: 0.2;
+      }
+      .service-photo-content {
+        position: relative;
+        z-index: 1;
+        padding: 2.5rem 2rem;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: 380px;
+      }
+      .service-photo-icon {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+      }
+      .service-photo-card h3 {
+        color: white;
+        font-size: 1.4rem;
+        margin-bottom: 0.8rem;
+      }
+      .service-photo-card p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.9rem;
+        line-height: 1.7;
+        margin-bottom: 1rem;
+      }
+      .service-photo-card ul {
+        padding-left: 1.2rem;
+        list-style: disc;
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 0.85rem;
+        line-height: 2;
+      }
+      .service-top-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--red);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s ease;
+      }
+      .service-photo-card:hover .service-top-bar {
+        transform: scaleX(1);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <a href="index.html" class="nav-logo">Red<span>Carpet</span> Plaza</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="nav-cta">Contact Us</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <div
+      class="page-hero"
+      style="background: linear-gradient(135deg, #111111 0%, #2a0a0e 50%, #c8102e 100%); position: relative"
+    >
+      <span class="section-label" style="color: white">What We Offer</span>
+      <h1 style="color: white">Our Services</h1>
+      <p style="color: white">
+        From a single room to a full commercial facility — we have the expertise to get it done right.
+      </p>
+    </div>
+
+    <!-- SERVICES WITH PHOTO OVERLAY -->
+    <section>
+      <div class="services-photo-grid">
+        <div class="service-photo-card fade-up">
+          <div class="service-top-bar"></div>
+          <img src="images/service1.jpeg" alt="Carpet Installation" />
+          <div class="service-photo-content">
+            <div class="service-photo-icon">🪟</div>
+            <h3>Carpet Installation</h3>
+            <p>
+              Professional installation for all carpet types — from plush to berber — with precise fitting and clean
+              finishing.
+            </p>
+            <ul>
+              <li>Free in-home measurement</li>
+              <li>Subfloor preparation included</li>
+              <li>All adhesives and tack strips provided</li>
+              <li>Cleanup and disposal of old carpet</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-photo-card fade-up">
+          <div class="service-top-bar"></div>
+          <img src="images/service2.jpeg" alt="Carpet Repair" />
+          <div class="service-photo-content">
+            <div class="service-photo-icon">🔧</div>
+            <h3>Carpet Repair & Restretching</h3>
+            <p>
+              Ripples, bubbles, seam separation, or small damage? We repair and restretch carpets without a full
+              replacement.
+            </p>
+            <ul>
+              <li>Restretching and re-tacking</li>
+              <li>Seam repair and binding</li>
+              <li>Patch and cut-in replacement</li>
+              <li>Burn and stain repairs</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-photo-card fade-up">
+          <div class="service-top-bar"></div>
+          <img src="images/service3.jpeg" alt="Commercial Flooring" />
+          <div class="service-photo-content">
+            <div class="service-photo-icon">🏢</div>
+            <h3>Commercial Flooring</h3>
+            <p>
+              We service offices, hotels, restaurants, retail stores, and multi-unit buildings with minimal business
+              downtime.
+            </p>
+            <ul>
+              <li>High-traffic carpet tiles</li>
+              <li>Large-area installations</li>
+              <li>After-hours scheduling available</li>
+              <li>Project management for large sites</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-photo-card fade-up">
+          <div class="service-top-bar"></div>
+          <img src="images/service4.jpeg" alt="Residential Fit-Out" />
+          <div class="service-photo-content">
+            <div class="service-photo-icon">🏡</div>
+            <h3>Residential Fit-Out</h3>
+            <p>
+              Whole-home installations, bedroom upgrades, staircase carpeting, and more tailored to your preferences.
+            </p>
+            <ul>
+              <li>Stairs, landings & hallways</li>
+              <li>Living rooms & bedrooms</li>
+              <li>Basement and playroom flooring</li>
+              <li>Carpet-to-hard-floor transitions</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-photo-card fade-up">
+          <div class="service-top-bar"></div>
+          <img src="images/service5.jpeg" alt="Carpet Selection" />
+          <div class="service-photo-content">
+            <div class="service-photo-icon">🎨</div>
+            <h3>Carpet Selection & Consultation</h3>
+            <p>Our consultants bring samples to your home and advise on texture, pile, durability, and color.</p>
+            <ul>
+              <li>Free in-home consultation</li>
+              <li>Wide selection of brands & styles</li>
+              <li>Underlay and padding recommendations</li>
+              <li>Budget and durability guidance</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-photo-card fade-up">
+          <div class="service-top-bar"></div>
+          <img src="images/service6.jpeg" alt="Carpet Removal" />
+          <div class="service-photo-content">
+            <div class="service-photo-icon">♻️</div>
+            <h3>Carpet Removal & Disposal</h3>
+            <p>We remove old carpet, clean up, and dispose of it responsibly before the new carpet goes in.</p>
+            <ul>
+              <li>Full room clearance</li>
+              <li>Environmentally responsible disposal</li>
+              <li>Subfloor inspection included</li>
+              <li>Available standalone or with installation</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-photo-card fade-up">
+          <div class="service-top-bar"></div>
+          <img src="images/service7.jpeg" alt="Blinds Installation" />
+          <div class="service-photo-content">
+            <div class="service-photo-icon">🪟</div>
+            <h3>Blinds Installation</h3>
+            <p>
+              Professional installation of all blind types — roller, venetian, vertical, and blackout — fitted perfectly
+              for any window.
+            </p>
+            <ul>
+              <li>Roller, venetian & vertical blinds</li>
+              <li>Blackout and solar blinds</li>
+              <li>Custom sizing for all windows</li>
+              <li>Residential and commercial fitting</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section style="background: var(--light-gray)">
+      <div style="text-align: center; margin-bottom: 4rem">
+        <span class="section-label">How It Works</span>
+        <h2 class="section-title">Our Simple Process</h2>
+        <div class="divider center"></div>
+      </div>
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 2rem;
+          max-width: 960px;
+          margin: 0 auto;
+        "
+      >
+        <div class="fade-up" style="text-align: center">
+          <div
+            style="
+              width: 56px;
+              height: 56px;
+              background: var(--red);
+              color: white;
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-family: var(--font-display);
+              font-size: 1.4rem;
+              font-weight: 900;
+              margin: 0 auto 1.2rem;
+            "
+          >
+            1
+          </div>
+          <h3 style="margin-bottom: 0.5rem">Contact Us</h3>
+          <p style="font-size: 0.9rem">Call, email, or fill out the form. We'll get back to you within 24 hours.</p>
+        </div>
+        <div class="fade-up" style="text-align: center">
+          <div
+            style="
+              width: 56px;
+              height: 56px;
+              background: var(--red);
+              color: white;
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-family: var(--font-display);
+              font-size: 1.4rem;
+              font-weight: 900;
+              margin: 0 auto 1.2rem;
+            "
+          >
+            2
+          </div>
+          <h3 style="margin-bottom: 0.5rem">Free Assessment</h3>
+          <p style="font-size: 0.9rem">We visit your space, take measurements, and provide a free detailed quote.</p>
+        </div>
+        <div class="fade-up" style="text-align: center">
+          <div
+            style="
+              width: 56px;
+              height: 56px;
+              background: var(--red);
+              color: white;
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-family: var(--font-display);
+              font-size: 1.4rem;
+              font-weight: 900;
+              margin: 0 auto 1.2rem;
+            "
+          >
+            3
+          </div>
+          <h3 style="margin-bottom: 0.5rem">Installation Day</h3>
+          <p style="font-size: 0.9rem">Our team arrives on time, gets to work, and leaves your space spotless.</p>
+        </div>
+        <div class="fade-up" style="text-align: center">
+          <div
+            style="
+              width: 56px;
+              height: 56px;
+              background: var(--red);
+              color: white;
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-family: var(--font-display);
+              font-size: 1.4rem;
+              font-weight: 900;
+              margin: 0 auto 1.2rem;
+            "
+          >
+            4
+          </div>
+          <h3 style="margin-bottom: 0.5rem">Enjoy Your Floor</h3>
+          <p style="font-size: 0.9rem">We do a walkthrough with you and only leave when you're fully satisfied.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="background: var(--red); padding: 80px 5%; text-align: center">
+      <h2 style="color: white; margin-bottom: 1rem">Ready to Get Started?</h2>
+      <p style="color: rgba(255, 255, 255, 0.75); margin-bottom: 2rem">
+        Contact us today for your free, no-obligation quote.
+      </p>
+      <a href="contact.html" class="btn btn-outline-white">Request a Free Quote</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-logo">Red<span>Carpet</span> Plaza</div>
+          <p>Premium carpet installation and flooring services for homes and businesses.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="services.html">Carpet Installation</a>
+          <a href="services.html">Carpet Repair</a>
+          <a href="services.html">Commercial Flooring</a>
+          <a href="services.html">Blinds Installation</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="tel:+233242366766">+233 242366766</a>
+          <a href="mailto:info@redcarpetplaza.com">info@redcarpetplaza.com</a>
+          <a href="#">Accra, Ghana</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Red Carpet Plaza. All rights reserved.</span>
+        <span>Crafted with care.</span>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

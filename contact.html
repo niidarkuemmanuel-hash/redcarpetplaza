@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Red Carpet Plaza</title>
+  <meta name="description" content="Get in touch with Red Carpet Plaza for a free carpet installation quote. We serve residential and commercial clients." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="index.html" class="nav-logo">Red<span>Carpet</span> Plaza</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="nav-cta active">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="nav-cta">Contact Us</a>
+  </div>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <span class="section-label">Get In Touch</span>
+    <h1>Request a Free Quote</h1>
+    <p>Fill out the form below or call us directly. We respond within 24 hours and come to you for a free in-home assessment.</p>
+  </div>
+
+  <!-- CONTACT SECTION -->
+  <section>
+    <div class="contact-grid">
+
+      <!-- LEFT: Info -->
+      <div class="contact-info fade-up">
+        <div>
+          <span class="section-label">Contact Details</span>
+          <h2 class="section-title" style="font-size:1.9rem;">We'd Love to Hear From You</h2>
+          <div class="divider"></div>
+        </div>
+
+        <div class="contact-item">
+          <h4>📞 Phone</h4>
+          <p><a href="tel:+10000000000" style="color:var(--black);">+233 242366766</a></p>
+          <p style="font-size:0.85rem; margin-top:0.3rem;">Mon – Sat, 8:00 AM – 6:00 PM</p>
+        </div>
+
+        <div class="contact-item">
+          <h4>✉️ Email</h4>
+          <p><a href="mailto:info@redcarpetplaza.com" style="color:var(--black);">info@redcarpetplaza.com</a></p>
+          <p style="font-size:0.85rem; margin-top:0.3rem;">We reply within 24 hours</p>
+        </div>
+
+        <div class="contact-item">
+          <h4>📍 Location</h4>
+          <p>Momotse street</p>
+          <p>Adabraka, Accra</p>
+        </div>
+
+        <div class="contact-item">
+          <h4>🕐 Business Hours</h4>
+          <p>Monday – Friday: 8:00 AM – 6:00 PM</p>
+          <p>Saturday: 9:00 AM – 4:00 PM</p>
+          <p>Sunday: Closed</p>
+        </div>
+
+        <!-- Why contact box -->
+        <div style="background:var(--red-light); padding:1.8rem; border-left:3px solid var(--red);">
+          <h4 style="font-family:var(--font-body); font-weight:600; margin-bottom:0.8rem;">What happens after you contact us?</h4>
+          <ul style="padding-left:1.2rem; list-style:disc; color:var(--gray); font-size:0.9rem; line-height:2.2;">
+            <li>We call you back within 24 hours</li>
+            <li>We schedule a free in-home visit</li>
+            <li>You receive a detailed, no-obligation quote</li>
+            <li>We book your installation date</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div class="fade-up">
+        <div style="background:var(--light-gray); padding:2.5rem; border:1px solid var(--border);">
+          <h3 style="margin-bottom:2rem; font-size:1.4rem;">Send Us a Message</h3>
+          <form class="contact-form" id="contactForm">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" placeholder="John" required />
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" placeholder="Doe" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="john@example.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+233 242366766" />
+            </div>
+
+            <div class="form-group">
+              <label for="service">Service Needed</label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>Select a service...</option>
+                <option value="installation">Carpet Installation</option>
+                <option value="repair">Carpet Repair / Restretch</option>
+                <option value="commercial">Commercial Flooring</option>
+                <option value="residential">Residential Fit-Out</option>
+                <option value="consultation">Consultation / Not Sure Yet</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="property">Property Type</label>
+              <select id="property" name="property">
+                <option value="" disabled selected>Select property type...</option>
+                <option value="home">Home / Apartment</option>
+                <option value="office">Office</option>
+                <option value="retail">Retail / Shop</option>
+                <option value="hotel">Hotel / Hospitality</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Tell Us More</label>
+              <textarea id="message" name="message" placeholder="Describe your project — room sizes, current flooring, any specific concerns..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; font-size:1rem; padding:1rem;">
+              Send Message
+            </button>
+
+            <p style="font-size:0.8rem; color:var(--gray); text-align:center; margin-top:1rem;">
+              We'll never share your information. No spam, ever.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP PLACEHOLDER -->
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15884.057102628036!2d-0.2213676559030164!3d5.564900767342744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf9a09845bb51d%3A0x51945044fbc79694!2sMomotse%20Ave%2C%20Accra!5e0!3m2!1sen!2sgh!4v1774210144339!5m2!1sen!2sgh" width="100%" height="450" style="border:0; display:block;" allowfullscreen="" loading="lazy"></iframe>
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">Red<span>Carpet</span> Plaza</div>
+        <p>Premium carpet installation and flooring services for homes and businesses.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="services.html">Carpet Installation</a>
+        <a href="services.html">Carpet Repair</a>
+        <a href="services.html">Commercial Flooring</a>
+        <a href="services.html">Residential Fit-Out</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+10000000000">+233 242366766</a>
+        <a href="mailto:info@redcarpetplaza.com">info@redcarpetplaza.com</a>
+        <a href="#">Momotse street, Adabraka-Accra</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Red Carpet Plaza. All rights reserved.</span>
+      <span>Crafted with care.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

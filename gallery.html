@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — Red Carpet Plaza</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .gallery-box { width:100%; aspect-ratio:4/3; overflow:hidden; cursor:pointer; background:#f0e0e3; position:relative; }
+    .gallery-box img { width:100%; height:100%; object-fit:cover; display:block; transition: transform 0.4s ease; }
+    .gallery-box:hover img { transform:scale(1.05); }
+    .overlay { position:absolute; inset:0; background:rgba(200,16,46,0.85); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity 0.3s; }
+    .gallery-box:hover .overlay { opacity:1; }
+    .overlay span { color:white; font-weight:600; font-size:1rem; }
+    .lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:9999; align-items:center; justify-content:center; }
+    .lightbox.open { display:flex; }
+    .lightbox img { max-width:90vw; max-height:85vh; object-fit:contain; }
+    .lb-close { position:absolute; top:1rem; right:1.5rem; color:white; font-size:2.5rem; cursor:pointer; }
+    .lb-prev, .lb-next { position:absolute; top:50%; transform:translateY(-50%); color:white; font-size:2.5rem; cursor:pointer; background:none; border:none; padding:1rem; }
+    .lb-prev { left:1rem; }
+    .lb-next { right:1rem; }
+    @media(max-width:900px){ .gallery-grid { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:500px){ .gallery-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Red<span>Carpet</span> Plaza</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="nav-cta">Contact Us</a>
+  </div>
+
+  <div class="page-hero" style="background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('images/photo19.jpeg') center/cover no-repeat; min-height: 50vh; display:flex; flex-direction:column; justify-content:center;">
+    <span class="section-label" style="color:#ffffff;">Our Portfolio</span>
+    <h1 style="color:#ffffff;">Project Gallery</h1>
+    <p style="color:#ffffff;">Click any photo to view it in full size.</p>
+  </div>
+
+  <section>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <span class="lb-close" id="lbClose">✕</span>
+    <button class="lb-prev" id="lbPrev">&#8592;</button>
+    <img id="lbImg" src="" alt="Project photo" />
+    <button class="lb-next" id="lbNext">&#8594;</button>
+  </div>
+
+  <section style="background:var(--red);padding:80px 5%;text-align:center;">
+    <h2 style="color:white;margin-bottom:1rem;">Like What You See?</h2>
+    <p style="color:rgba(255,255,255,0.75);margin-bottom:2rem;">Let's create something beautiful for your space too.</p>
+    <a href="contact.html" class="btn btn-outline-white">Get a Free Quote</a>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">Red<span>Carpet</span> Plaza</div>
+        <p>Premium carpet installation and flooring services for homes and businesses.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="services.html">Carpet Installation</a>
+        <a href="services.html">Carpet Repair</a>
+        <a href="services.html">Commercial Flooring</a>
+        <a href="services.html">Residential Fit-Out</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+233242366766">+233 242366766</a>
+        <a href="mailto:info@redcarpetplaza.com">info@redcarpetplaza.com</a>
+        <a href="#">Accra, Ghana</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Red Carpet Plaza. All rights reserved.</span>
+      <span>Crafted with care.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const photos = [
+      'photo1.jpeg','photo2.jpeg','photo3.jpeg','photo4.jpeg',
+      'photo5.jpeg','photo6.jpeg','photo7.jpeg','photo8.jpeg',
+      'photo9.jpeg','photo10.jpeg','photo11.jpeg','photo12.jpeg',
+      'photo13.jpeg','photo14.jpeg','photo15.jpeg','photo.jpeg',
+      'photo16.jpeg','photo18.jpeg','photo19.jpeg','photo20.jpeg','photo21.jpeg','photo22.jpeg','photo23.jpeg' 
+    ];
+
+    const grid = document.getElementById('galleryGrid');
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    let current = 0;
+
+    // Build gallery dynamically
+    photos.forEach((p, i) => {
+      const box = document.createElement('div');
+      box.className = 'gallery-box';
+      box.innerHTML = `<img src="images/${p}" alt="Project ${i+1}"><div class="overlay"><span>View Photo</span></div>`;
+      box.addEventListener('click', () => openLB(i));
+      grid.appendChild(box);
+    });
+
+    function openLB(i) {
+      current = i;
+      lbImg.src = 'images/' + photos[i];
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLB() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      lbImg.src = '';
+    }
+
+    function changePhoto(dir) {
+      current = (current + dir + photos.length) % photos.length;
+      lbImg.src = 'images/' + photos[current];
+    }
+
+    document.getElementById('lbClose').addEventListener('click', closeLB);
+    document.getElementById('lbPrev').addEventListener('click', () => changePhoto(-1));
+    document.getElementById('lbNext').addEventListener('click', () => changePhoto(1));
+    lightbox.addEventListener('click', e => { if(e.target === lightbox) closeLB(); });
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Escape') closeLB();
+      if(e.key === 'ArrowLeft') changePhoto(-1);
+      if(e.key === 'ArrowRight') changePhoto(1);
+    });
+  </script>
+</body>
+</html>
